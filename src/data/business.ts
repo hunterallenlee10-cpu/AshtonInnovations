@@ -24,7 +24,7 @@ export const business = {
     decorative: { value: "15+", confirm: true },
   },
   conceptCredit:
-    "Concept preview by Lee Enterprises Unlimited. Illustrative renders are AI-generated.",
+    "Illustrative renders are AI-generated.",
 } as const;
 
 export const CTA_LABEL = "Request a Design Consultation";
