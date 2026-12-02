@@ -92,6 +92,13 @@ export function Footer() {
         <div className="mt-[clamp(56px,8vw,112px)] flex flex-col gap-3 border-t border-line-light pt-6 text-[13px] text-plaster/60 md:flex-row md:items-center md:justify-between">
           <p>© {business.legalName}</p>
           <p>{business.conceptCredit}</p>
+          <p>
+            Built and operated by{" "}
+            <a href="https://leeenterprisesunlimited.com" target="_blank" rel="noopener" className="underline underline-offset-4">
+              Lee Enterprises Unlimited
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>
