@@ -1,0 +1,84 @@
+{
+  "images": {
+    "epoxy-flake-garage-floor-gloss": {
+      "source": "IMG_7674.jpeg",
+      "width": 1600,
+      "height": 2000,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-flake-garage-floor-utility-sink": {
+      "source": "IMG_7670.jpeg",
+      "width": 1600,
+      "height": 2000,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-flake-floor-closeup": {
+      "source": "IMG_7676.jpeg",
+      "width": 960,
+      "height": 1200,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "epoxy-flake-garage-floor-square": {
+      "source": "IMG_7674.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-sample-board-blue-gold-metallic": {
+      "source": "IMG_7392.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-sample-board-green-copper-metallic": {
+      "source": "IMG_7366.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-sample-board-white-marble": {
+      "source": "IMG_7351.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    },
+    "epoxy-sample-board-white-marble-wet-pour": {
+      "source": "IMG_7339.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "widths": [
+        480,
+        960,
+        1600
+      ]
+    }
+  },
+  "videos": {}
+}

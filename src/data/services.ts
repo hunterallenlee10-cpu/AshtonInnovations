@@ -1,16 +1,22 @@
-// The six services from the brief. Descriptions are plain statements of what
-// the service is, with no claims beyond what the owner gave us.
+import type { MediaId } from "./media";
+
+// Ashton's services. Descriptions are plain statements of what the service
+// is, with no claims beyond what the owner gave us. Updated from CJ's Dec 2026
+// notes: exterior painting added; trim carpentry removed (Ashton paints trim
+// but doesn't build it); epoxy now shows a real Ashton floor.
 
 export type ServiceVisual =
   | { kind: "photo"; photoId: string }
   | { kind: "swatch"; src: string; alt: string }
-  | { kind: "swatches"; items: { src: string; alt: string }[] };
+  | { kind: "media"; mediaId: MediaId };
 
 export type Service = {
   id: string;
   name: string;
   description: string;
   isNew?: boolean;
+  /** visible {{CONFIRM}} note shown under the description */
+  confirm?: string;
   visual: ServiceVisual;
 };
 
@@ -29,14 +35,16 @@ export const services: Service[] = [
   },
   {
     id: "painting",
-    name: "Interior Painting",
-    description: "Walls, ceilings and trim, with windows and tubs covered before the first coat.",
-    visual: { kind: "photo", photoId: "paint1" },
+    name: "Interior & Exterior Painting",
+    description:
+      "Inside: walls, ceilings, trim, chair rail and wainscoting, with windows and tubs covered before the first coat. Outside: foundations, columns, handrails and more.",
+    visual: { kind: "photo", photoId: "paint3" },
   },
   {
     id: "texture",
     name: "Textured Finishes",
-    description: "Knock-down texture for walls and ceilings.",
+    description: "Knock-down and the other textured finishes we offer for walls and ceilings.",
+    confirm: "The full list of textured finishes Ashton offers",
     visual: {
       kind: "swatch",
       src: "/textures/e5-knockdown.webp",
@@ -44,23 +52,11 @@ export const services: Service[] = [
     },
   },
   {
-    id: "trim",
-    name: "Trim, Wainscoting & Finish Carpentry",
-    description: "Chair rail, base, wainscoting and the finish details that frame a room.",
-    visual: { kind: "photo", photoId: "18" },
-  },
-  {
     id: "epoxy",
     name: "Epoxy Floor Coatings",
-    description: "A new service: coated floors, finished with the same care as the ceiling above.",
+    description:
+      "Metallic and flake floors, plus epoxy countertops for kitchens and baths, finished with the same care as the ceiling above.",
     isNew: true,
-    visual: {
-      kind: "swatches",
-      items: [
-        { src: "/textures/e1-solid.webp", alt: "Illustrative render of a solid satin gray epoxy floor." },
-        { src: "/textures/e2-flake.webp", alt: "Illustrative render of a decorative flake epoxy floor." },
-        { src: "/textures/e3-metallic.webp", alt: "Illustrative render of a metallic marbled epoxy floor." },
-      ],
-    },
+    visual: { kind: "media", mediaId: "epoxy-flake-garage-floor-square" },
   },
 ];

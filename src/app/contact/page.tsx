@@ -5,7 +5,7 @@ import { Footer } from "@/components/sections/Footer";
 
 const title = "Request a Design Consultation | Ashton Innovations";
 const description =
-  "Request a design consultation with Ashton Innovations: decorative drywall, painting and epoxy floors in Fredericksburg, Stafford and Spotsylvania, Virginia.";
+  "Request a design consultation with Ashton Innovations: decorative drywall, painting and epoxy floors from Fredericksburg across Virginia, Alexandria to Kilmarnock.";
 
 // Metadata merges shallowly, so restate the share image here.
 export const metadata: Metadata = {
@@ -19,10 +19,10 @@ export const metadata: Metadata = {
     siteName: "Ashton Innovations",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Ashton Innovations: a tray ceiling rendered above a metallic epoxy floor.",
+        alt: "Ashton Innovations: a real gray, black and white flake epoxy floor in a white-walled garage, with the headline Look up. Look down.",
       },
     ],
   },
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -82,7 +82,10 @@ export default function ContactPage() {
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
-                      <p className="mt-1 text-[15px] text-muted">{business.serviceRegion}</p>
+                      <p className="mt-1 text-[15px] text-muted">
+                        All throughout {business.serviceRegion}, {business.serviceReach.north} to{" "}
+                        {business.serviceReach.south}
+                      </p>
                     </dd>
                   </div>
                   <div>

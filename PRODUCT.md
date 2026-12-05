@@ -30,10 +30,11 @@ Visitors come from referrals, builders' recommendations and local search on phon
 
 ## Capabilities and Constraints
 
-- Services: drywall installation & finishing, decorative drywall design, interior painting, textured walls/ceilings (knock-down), trim & finish carpentry and wainscoting, epoxy floor coatings (new).
+- Services: drywall hanging & finishing (Ashton hangs; framing is by others), decorative drywall design, interior & exterior painting (exterior: foundations, columns, handrails), textured walls/ceilings, epoxy floors and countertops (new). Ashton paints trim and wainscoting but does not do carpentry.
 - Signature ceiling designs: Sculptured Ceilings, Tray Ceilings, Raised Panels, Track Ceilings, Light Medallions, Arches.
-- Service area: Fredericksburg, Stafford, Spotsylvania, Virginia. Mailing: PO Box 133, Hartwood, VA 22471. Office: (540) 374-9366.
-- Unknown (shown as visible {{CONFIRM}} tokens): years in business (2006-era copy says 20+ drywall, 15 decorative), epoxy finish types (solid, flake, metallic), epoxy spaces (garages, basements, workshops, commercial), the "call within one business day" promise.
+- Service area: home base Fredericksburg, Stafford, Spotsylvania; works all throughout Virginia, up to Alexandria and down to Kilmarnock. Mailing: PO Box 133, Hartwood, VA 22471. Office: (540) 374-9366.
+- Confirmed by CJ (Dec 2026): 30+ years in drywall & painting (the "15+ years decorative" line is removed); epoxy colors metallic, flake, base and custom, with metallic and flake leading; stone looks (granite, quartz); epoxy spaces garages, basements, workshops, commercial floors, kitchen and bathroom countertops; process includes point-up after prime and a final point-up after fixtures and flooring.
+- Unknown (shown as visible {{CONFIRM}} tokens): the list of textured finishes, whether the garage floor photos are an Ashton job (and where), who poured the sample boards, the "call within one business day" promise.
 - Not given, never shown: email, hours, licence number, warranties, prices, cure times, project counts.
 
 ## Brand Commitments

@@ -13,7 +13,8 @@ import { photoById } from "@/data/photos";
 gsap.registerPlugin(ScrollTrigger);
 
 const PHASES = [
-  { n: "01", label: "Frame", from: 0 },
+  // Ashton hangs; framing is done by others (CJ, Dec 2026).
+  { n: "01", label: "Framing by others", from: 0 },
   { n: "02", label: "Hang & finish", from: 0.16 },
   { n: "03", label: "Reveal", from: 0.62 },
 ];

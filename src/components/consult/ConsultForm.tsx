@@ -17,6 +17,7 @@ const timelines = [
 
 type Values = {
   role: (typeof roles)[number] | "";
+  company: string;
   name: string;
   phone: string;
   email: string;
@@ -28,9 +29,14 @@ type Values = {
 
 type Errors = Partial<Record<keyof Values, string>>;
 
+// Builders and businesses are asked for the company name (CJ, Dec 2026).
+const needsCompany = (r: Values["role"]) => r === "Builder" || r === "Business";
+
 function validate(v: Values): Errors {
   const e: Errors = {};
   if (!v.role) e.role = "Choose the option that fits you best.";
+  if (needsCompany(v.role) && v.company.trim().length < 2)
+    e.company = v.role === "Builder" ? "Please enter your company name." : "Please enter your business name.";
   if (v.name.trim().length < 2) e.name = "Please enter your name.";
   const digits = v.phone.replace(/\D/g, "");
   if (!(digits.length === 10 || (digits.length === 11 && digits.startsWith("1"))))
@@ -57,6 +63,7 @@ export function ConsultForm({
   const reduce = useReducedMotion();
   const [values, setValues] = useState<Values>({
     role: "",
+    company: "",
     name: "",
     phone: "",
     email: "",
@@ -173,6 +180,25 @@ export function ConsultForm({
         </div>
         {err("role")}
       </fieldset>
+
+      {needsCompany(values.role) && (
+        <div>
+          <label htmlFor={id("company")} className="annot text-muted">
+            {values.role === "Builder" ? "Builder / company name" : "Business name"}
+          </label>
+          <input
+            id={id("company")}
+            type="text"
+            autoComplete="organization"
+            value={values.company}
+            onChange={(e) => set("company", e.target.value)}
+            aria-invalid={!!errors.company}
+            aria-describedby={errors.company ? `${id("company")}-err` : undefined}
+            className={fieldBase}
+          />
+          {err("company")}
+        </div>
+      )}
 
       <div className="grid gap-9 sm:grid-cols-2">
         {(

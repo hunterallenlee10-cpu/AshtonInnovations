@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Confirm } from "@/components/ui/Confirm";
 import { FINISHES, type Finish } from "./finishes";
 
 // Accessible tablist (arrow keys, Home/End). The tabpanel is the pour stage.
@@ -76,11 +75,7 @@ export function FinishTabs({
               />
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-[16px] font-medium leading-tight">{f.label}</span>
-                <span className="text-[13px] leading-snug text-plaster/60">
-                  <Confirm note={`Owner to confirm Ashton offers a ${f.note.toLowerCase()} finish`}>
-                    <span className="sr-only">{f.note}</span>
-                  </Confirm>
-                </span>
+                <span className="text-[13px] leading-snug text-plaster/60">{f.note}</span>
               </span>
             </button>
           );
