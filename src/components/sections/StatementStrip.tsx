@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { business } from "@/data/business";
-import { Confirm } from "@/components/ui/Confirm";
 import { useDrawOnView } from "@/lib/useDrawOnView";
 
 // Words rise line by line; facts sit on dimension lines like a drawing.
@@ -57,29 +56,19 @@ export function StatementStrip() {
           ))}
         </h2>
         <p className="draw-fade mt-10 max-w-[48ch] text-[clamp(17px,1.4vw,20px)] leading-relaxed text-muted" style={{ ["--d" as string]: 700 }}>
-          Over{" "}
-          <Confirm note="Their 2006 copy says over 20 years; the real number is likely higher.">
-            {business.years.drywall.value}
-          </Confirm>{" "}
-          years in drywall installation and{" "}
-          <Confirm note="Their 2006 copy says 15 years; the real number is likely higher.">
-            {business.years.decorative.value}
-          </Confirm>{" "}
-          in decorative drywall design, working with homebuilders and homeowners on a one-of-a-kind
-          look, traditional or contemporary. It starts with the ceiling, and now it reaches the floor.
+          {business.years.drywallPainting} years in drywall and painting, working with homebuilders
+          and homeowners on a one-of-a-kind look, traditional or contemporary. It starts with the ceiling, and now it reaches the floor.
         </p>
 
         <dl className="mt-[clamp(72px,9vw,128px)] grid gap-x-[clamp(24px,4vw,64px)] gap-y-14 md:grid-cols-[1fr_1fr_1.25fr]">
           <div>
             <DimLine d={500} />
-            <dt className="sr-only">Years in drywall installation</dt>
+            <dt className="sr-only">Years in drywall and painting</dt>
             <dd className="draw-fade mt-6" style={{ ["--d" as string]: 900 }}>
               <span className="display block text-[clamp(3.6rem,6vw,5.6rem)] leading-none">
-                <Confirm note="Their 2006 copy says over 20 years; the real number is likely higher.">
-                  {business.years.drywall.value}
-                </Confirm>
+                {business.years.drywallPainting}
               </span>
-              <span className="annot mt-4 block text-muted">Years in drywall installation</span>
+              <span className="annot mt-4 block text-muted">Years in drywall &amp; painting</span>
             </dd>
           </div>
           <div>

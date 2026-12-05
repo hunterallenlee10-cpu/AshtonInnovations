@@ -17,11 +17,13 @@ export const business = {
     line2: "Hartwood, VA 22471",
   },
   serviceArea: ["Fredericksburg", "Stafford", "Spotsylvania"],
+  // CJ: "we go all throughout Virginia, down to Kilmarnock, up to Alexandria".
   serviceRegion: "Virginia",
-  // Their own copy dates from about 2006, so the real numbers are probably higher.
+  serviceReach: { north: "Alexandria", south: "Kilmarnock" },
+  // Confirmed by CJ (Dec 2026 notes): 30+ years in drywall & painting.
+  // The old "15+ years in decorative drywall" line was removed at CJ's request.
   years: {
-    drywall: { value: "20+", confirm: true },
-    decorative: { value: "15+", confirm: true },
+    drywallPainting: "30+",
   },
   conceptCredit:
     "Illustrative renders are AI-generated.",
@@ -43,6 +45,7 @@ export const projectTypes = [
   "Drywall",
   "Painting",
   "Epoxy Floor",
+  "Epoxy Countertop",
   "Not sure",
 ] as const;
 

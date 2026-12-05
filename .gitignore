@@ -24,3 +24,6 @@ npm-debug.log*
 
 # QA screenshots and reports (regenerate with scripts/qa.mjs)
 /qa
+
+# raw owner media (originals, never commit)
+/_incoming/

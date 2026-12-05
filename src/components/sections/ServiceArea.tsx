@@ -104,14 +104,18 @@ export function ServiceArea() {
           <h2 id="area-title" className="display text-[clamp(3rem,7vw,6.4rem)]">
             Where we work
           </h2>
-          <ul className="mt-10 border-b border-line-strong">
+          <p className="mt-8 max-w-[34ch] text-[clamp(19px,1.6vw,22px)] leading-snug">
+            All throughout {business.serviceRegion}: up to {business.serviceReach.north}, down to{" "}
+            {business.serviceReach.south}.
+          </p>
+          <p className="annot mt-10 text-muted">Home base</p>
+          <ul className="mt-4 border-b border-line-strong">
             {business.serviceArea.map((t) => (
               <li key={t} className="display border-t border-line-strong py-4 text-[clamp(2rem,3.6vw,3.2rem)] leading-none">
                 {t}
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-[17px] text-muted">{business.serviceRegion}</p>
 
           <dl className="mt-12 grid gap-8 sm:grid-cols-2">
             <div>
@@ -143,7 +147,7 @@ export function ServiceArea() {
               viewBox="0 0 400 440"
               className="relative block h-auto w-full"
               role="img"
-              aria-label="Schematic map of the service area: Stafford to the north, Fredericksburg on the Rappahannock River, and Spotsylvania to the southwest, with Hartwood, the mailing address, in western Stafford."
+              aria-label="Schematic map of the home base: Stafford to the north, Fredericksburg on the Rappahannock River, and Spotsylvania to the southwest, with Hartwood, the mailing address, in western Stafford."
             >
               <g fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round">
                 {/* river: double line */}
@@ -218,7 +222,7 @@ export function ServiceArea() {
             <span className="annot text-muted">Schematic map, not to scale</span>
             <span className="annot text-muted">
               <span aria-hidden="true" className="mr-2 inline-block size-2 translate-y-[-1px] rounded-full bg-red" />
-              Service area
+              Home base
             </span>
           </figcaption>
         </figure>

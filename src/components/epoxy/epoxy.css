@@ -58,12 +58,6 @@
     radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-.epx-slot {
-  background:
-    repeating-linear-gradient(135deg, rgba(244, 241, 236, 0.035) 0 1px, transparent 1px 14px),
-    var(--ink-2);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .epx-chip,
   .epx-flake-tex,

@@ -1,12 +1,12 @@
-// Epoxy finish options. All three are unconfirmed for Ashton, so every label
-// renders with a visible {{CONFIRM}} token in the UI.
+// Epoxy finish options, confirmed by CJ (Dec 2026): metallic, flake and base
+// (solid) colors, plus custom colors. Metallic and flake lead, per CJ.
 
 export type Finish = "solid" | "flake" | "metallic";
 
 export const FINISHES: { id: Finish; label: string; note: string; swatch: string }[] = [
-  { id: "solid", label: "Solid", note: "Solid color", swatch: "/textures/e1-solid.webp" },
-  { id: "flake", label: "Flake", note: "Decorative flake / chip", swatch: "/textures/e2-flake.webp" },
   { id: "metallic", label: "Metallic", note: "Metallic marble", swatch: "/textures/e3-metallic.webp" },
+  { id: "flake", label: "Flake", note: "Decorative flake", swatch: "/textures/e2-flake.webp" },
+  { id: "solid", label: "Base color", note: "Solid color", swatch: "/textures/e1-solid.webp" },
 ];
 
 export const FINISH_WEIGHTS: Record<Finish, [number, number, number]> = {
@@ -15,7 +15,15 @@ export const FINISH_WEIGHTS: Record<Finish, [number, number, number]> = {
   metallic: [0, 0, 1],
 };
 
-export const SPACES = ["Garages", "Basements", "Workshops", "Commercial floors"];
+// Confirmed by CJ, who added the countertops.
+export const SPACES = [
+  "Garages",
+  "Basements",
+  "Workshops",
+  "Commercial floors",
+  "Kitchen countertops",
+  "Bathroom countertops",
+];
 
 // Deterministic chip layout for the CSS "broadcast" fallback (no Math.random
 // during render: positions come from a seeded generator at module load).

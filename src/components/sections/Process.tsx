@@ -8,13 +8,16 @@ import { photoById } from "@/data/photos";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Ashton hangs, it doesn't frame (CJ, Dec 2026): framing is drawn only as
+// context, labelled "by others", and is not a step.
 const STEPS = [
-  { key: "frame", name: "Framing", text: "The structure the ceiling and walls will follow. Every line of the design starts here." },
-  { key: "board", name: "Board hung", text: "Gypsum board fastened to the framing, cut tight around every opening and box." },
+  { key: "board", name: "Hang", text: "Gypsum board hung on the framing and cut tight around every opening and box. We hang; the framing is done by others." },
   { key: "mud", name: "Tape & mud", text: "Joints taped and coated in thin passes, feathered wide so seams disappear." },
   { key: "texture", name: "Texture / Sand", text: "Knock-down texture where it’s specified, or sanded smooth and checked under a light." },
   { key: "prime", name: "Prime", text: "A primer coat that seals the board and the compound so the finish reads as one surface." },
+  { key: "pointup", name: "Point-up", text: "After prime we go back in and point up the drywall, filling and smoothing every spot the primer shows." },
   { key: "paint", name: "Paint", text: "The finish coat. The only layer anyone sees, and the reason for all the others." },
+  { key: "final", name: "Final point-up", text: "Once toilets, cabinets, showers, light fixtures and flooring are installed, we come back for a final point-up." },
 ];
 
 // Wall section drawing. viewBox 600 x 1180: ceiling at the top, floor at ~1040.
@@ -23,7 +26,7 @@ function WallSection() {
     <path data-step={step} className={`proc ${cls} ${extra}`} pathLength={1} d={d} />
   );
   return (
-    <svg viewBox="0 0 600 1180" className="ink-lines h-auto w-full overflow-visible" role="img" aria-label="Wall cross-section drawing that builds layer by layer: framing, board, tape and mud, texture, primer and a red finish coat, ending at the floor line.">
+    <svg viewBox="0 0 600 1180" className="ink-lines h-auto w-full overflow-visible" role="img" aria-label="Wall cross-section drawing that builds layer by layer on framing done by others: board hung, tape and mud, texture, primer, point-up, a red finish coat and a final point-up, ending at the floor line.">
       {/* framing */}
       {L("k", "M60 40 H560 M60 0 H560 M60 0 V40", "frame")}
       {L("l", "M80 6 L110 34 M130 6 L160 34 M180 6 L210 34 M230 6 L260 34 M280 6 L310 34 M330 6 L360 34", "frame")}
@@ -40,8 +43,12 @@ function WallSection() {
       {L("", "M232 40 Q236 70 232 100 T232 160 T232 220 T232 280 T232 340 T232 400 T232 460 T232 520 T232 580 T232 640 T232 700 T232 760 T232 820 T232 880 T232 940 T232 1000 L232 1028", "texture")}
       {/* prime */}
       {L("l", "M240 40 V1028", "prime", "prime-line")}
+      {/* point-up: spots filled after prime */}
+      {L("k", "M250 590 q9 7 0 14 M250 806 q9 7 0 14 M250 380 q9 7 0 14", "pointup")}
       {/* paint */}
       {L("r", "M246 40 V1028", "paint", "paint-line")}
+      {/* final point-up, after fixtures and flooring */}
+      {L("r", "M252 952 q9 7 0 14 M252 700 q9 7 0 14", "final")}
       {/* floor */}
       {L("k", "M0 1040 H600", "floor")}
       {L("k", "M246 984 H272 V1040 M246 996 H264", "floor")}
@@ -50,7 +57,7 @@ function WallSection() {
       {/* labels */}
       <g className="proc-label" data-step="frame">
         <path className="l" d="M190 210 H330" />
-        <text x={340} y={214}>WOOD FRAMING</text>
+        <text x={340} y={214}>FRAMING (BY OTHERS)</text>
       </g>
       <g className="proc-label" data-step="board">
         <path className="l" d="M216 300 H330" />
@@ -61,16 +68,24 @@ function WallSection() {
         <text x={340} y={531}>TAPE + COMPOUND</text>
       </g>
       <g className="proc-label" data-step="texture">
-        <path className="l" d="M234 700 H330" />
-        <text x={340} y={704}>TEXTURE / SAND</text>
+        <path className="l" d="M234 640 H330" />
+        <text x={340} y={644}>TEXTURE / SAND</text>
       </g>
       <g className="proc-label" data-step="prime">
-        <path className="l" d="M240 800 H330" />
-        <text x={340} y={804}>PRIMER</text>
+        <path className="l" d="M240 730 H330" />
+        <text x={340} y={734}>PRIMER</text>
+      </g>
+      <g className="proc-label" data-step="pointup">
+        <path className="l" d="M259 813 H330" />
+        <text x={340} y={817}>POINT-UP</text>
       </g>
       <g className="proc-label" data-step="paint">
         <path className="r" d="M246 880 H330" />
         <text x={340} y={884} className="fill-red">FINISH COAT</text>
+      </g>
+      <g className="proc-label" data-step="final">
+        <path className="r" d="M261 959 H330" />
+        <text x={340} y={963} className="fill-red">FINAL POINT-UP</text>
       </g>
       <g className="proc-label" data-step="floor">
         <text x={340} y={1030}>FLOOR LINE</text>
@@ -122,24 +137,22 @@ export function Process() {
           invalidateOnRefresh: true,
           anticipatePin: 1,
           onUpdate: (self) => {
-            const i = 1 + Math.floor((self.progress / 0.84) * (STEPS.length - 1));
-            setActive(self.progress <= 0.001 ? 0 : Math.min(STEPS.length - 1, i));
+            setActive(Math.min(STEPS.length - 1, Math.floor((self.progress / 0.84) * STEPS.length)));
           },
         },
       });
-      // Framing draws while the section scrolls into view, so the pin starts on a drawing.
+      // Framing (by others) draws while the section scrolls into view, so the pin starts on a drawing.
       gsap.timeline({ scrollTrigger: { trigger: el, start: "top 85%", end: "top top", scrub: 0.6 } })
         .to(q('.proc[data-step="frame"]'), { strokeDashoffset: 0, duration: 1, stagger: 0.1, ease: "none" })
         .to(q('.proc-label[data-step="frame"]'), { autoAlpha: 1, duration: 0.3 }, 0.7);
-      const rest = STEPS.slice(1);
-      const slot = 0.84 / rest.length;
-      rest.forEach((s, i) => {
+      const slot = 0.84 / STEPS.length;
+      STEPS.forEach((s, i) => {
         const at = i * slot;
         tl.to(q(`.proc[data-step="${s.key}"]`), { strokeDashoffset: 0, duration: slot * 0.8, stagger: slot * 0.08 }, at);
         tl.to(q(`.proc-label[data-step="${s.key}"]`), { autoAlpha: 1, duration: slot * 0.3 }, at + slot * 0.35);
       });
       // drift down while the layers build, so each new label lands on screen
-      tl.to(pan, { y: panTo(884, 140), duration: 0.84 }, 0);
+      tl.to(pan, { y: panTo(963, 140), duration: 0.84 }, 0);
       // last beat: pan down to the floor line, leading into the epoxy section
       tl.to(pan, { y: panTo(1100, 80), duration: 0.14, ease: "power2.inOut" }, 0.86);
       tl.to(q('.proc[data-step="floor"]'), { strokeDashoffset: 0, duration: 0.1 }, 0.88);
@@ -153,7 +166,7 @@ export function Process() {
         defaults: { ease: "none" },
         scrollTrigger: { trigger: q("[data-pan]")[0], start: "top 75%", end: "bottom 60%", scrub: 0.6 },
       });
-      [...STEPS.map((s) => s.key), "floor"].forEach((k, i) => {
+      ["frame", ...STEPS.map((s) => s.key), "floor"].forEach((k, i) => {
         tl.to(q(`.proc[data-step="${k}"]`), { strokeDashoffset: 0, duration: 0.8 }, i);
         tl.to(q(`.proc-label[data-step="${k}"]`), { autoAlpha: 1, duration: 0.3 }, i + 0.4);
       });

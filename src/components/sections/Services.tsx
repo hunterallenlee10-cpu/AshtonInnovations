@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { services, type Service } from "@/data/services";
 import { photoById } from "@/data/photos";
-import { ProjectCaption, RenderLabel } from "@/components/ui/Labels";
+import { mediaById } from "@/data/media";
+import { MediaPicture } from "@/components/media/MediaPicture";
+import { Confirm } from "@/components/ui/Confirm";
+import { captionLabel, ProjectCaption, RenderLabel } from "@/components/ui/Labels";
 
 /*
   Editorial two-column index. Each row shows its photo (or render) on the
@@ -29,23 +32,9 @@ function Thumb({ s }: { s: Service }) {
           <Image src={v.src} alt={v.alt} width={300} height={300} sizes="160px" className="h-full w-full object-cover" />
         </div>
       )}
-      {v.kind === "swatches" && (
-        <div className="relative h-full">
-          {v.items.map((it, i) => (
-            <div
-              key={it.src}
-              className="print absolute !p-[4px]"
-              style={{
-                width: "64%",
-                height: "64%",
-                left: `${i * 18}%`,
-                top: `${i * 18}%`,
-                zIndex: i,
-              }}
-            >
-              <Image src={it.src} alt={it.alt} width={200} height={200} sizes="100px" className="h-full w-full object-cover" />
-            </div>
-          ))}
+      {v.kind === "media" && (
+        <div className="print h-full !p-[5px]">
+          <MediaPicture id={v.mediaId} sizes="160px" className="h-full w-full object-cover" />
         </div>
       )}
     </div>
@@ -57,6 +46,12 @@ function Row({ s }: { s: Service }) {
   const caption =
     v.kind === "photo" ? (
       <ProjectCaption caption={photoById(v.photoId).caption} className="text-muted" />
+    ) : v.kind === "media" ? (
+      <ProjectCaption
+        caption={mediaById(v.mediaId).caption}
+        label={captionLabel(mediaById(v.mediaId).kind)}
+        className="text-muted"
+      />
     ) : (
       <RenderLabel className="text-muted" />
     );
@@ -71,6 +66,11 @@ function Row({ s }: { s: Service }) {
           )}
         </h3>
         <p className="mt-3 max-w-[46ch] text-[16px] leading-relaxed text-muted">{s.description}</p>
+        {s.confirm && (
+          <p className="mt-3">
+            <Confirm note="Owner to confirm before launch">{s.confirm}</Confirm>
+          </p>
+        )}
         <p className="mt-4">{caption}</p>
       </div>
       <Thumb s={s} />
@@ -95,7 +95,7 @@ export function Services() {
           Every surface in the room.
         </h2>
         <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.4vw,19px)] leading-relaxed text-muted">
-          Six trades under one name, from the ceiling over your head to the floor under your feet.
+          Five trades under one name, from the ceiling over your head to the floor under your feet.
         </p>
 
         <div className="mt-[clamp(56px,8vw,112px)] grid gap-x-[clamp(32px,6vw,112px)] lg:grid-cols-2">

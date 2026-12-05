@@ -11,7 +11,10 @@ import { usePourMode } from "@/components/epoxy/capability";
 import { SPACES, type Finish } from "@/components/epoxy/finishes";
 import { CtaButton } from "@/components/consult/CtaButton";
 import { Confirm } from "@/components/ui/Confirm";
-import { RenderLabel } from "@/components/ui/Labels";
+import { captionLabel, ProjectCaption, RenderLabel } from "@/components/ui/Labels";
+import { MediaPicture } from "@/components/media/MediaPicture";
+import { ProcessClip } from "@/components/media/ProcessClip";
+import { mediaById, type MediaId } from "@/data/media";
 import "@/components/epoxy/epoxy.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +23,38 @@ gsap.registerPlugin(ScrollTrigger);
 const EpoxyShader = dynamic(() => import("@/components/epoxy/EpoxyShader"), { ssr: false });
 
 const POUR_PHASES = ["01 Pour", "02 Flow", "03 Mirror finish"];
+const CHIP = "flex min-h-11 items-center border border-line-light-strong px-4 text-[15px] text-plaster/90";
+// Colors confirmed by CJ (Dec 2026).
+const COLORS = ["Metallic", "Flake", "Base colors", "Custom colors"];
+
+// Real photos from CJ. Projects are the finished floor; samples are boards.
+const PROJECTS: MediaId[] = [
+  "epoxy-flake-garage-floor-gloss",
+  "epoxy-flake-garage-floor-utility-sink",
+  "epoxy-flake-floor-closeup",
+];
+const SAMPLES: MediaId[] = [
+  "epoxy-sample-board-blue-gold-metallic",
+  "epoxy-sample-board-green-copper-metallic",
+  "epoxy-sample-board-white-marble",
+  "epoxy-sample-board-white-marble-wet-pour",
+];
+// Shown once scripts/process-media.mjs has processed CJ's clip (see media-inventory.md).
+const VIDEO_ID = "epoxy-process-clip-1";
+
+function MediaPrint({ id, sizes }: { id: MediaId; sizes: string }) {
+  const m = mediaById(id);
+  return (
+    <figure>
+      <div className="print">
+        <MediaPicture id={id} sizes={sizes} className="h-auto w-full" />
+      </div>
+      <figcaption className="mt-3">
+        <ProjectCaption caption={m.caption} label={captionLabel(m.kind)} className="text-plaster/65" />
+      </figcaption>
+    </figure>
+  );
+}
 const PANEL_ID = "epoxy-stage";
 
 export function EpoxyFloors() {
@@ -168,8 +203,8 @@ export function EpoxyFloors() {
             Floors, finished like a ceiling.
           </h3>
           <p className="mt-5 max-w-[44ch] text-[clamp(16px,1.3vw,18px)] leading-[1.6] text-plaster/80">
-            The same care that goes into a sculptured ceiling now goes into the floor beneath it. One
-            crew handles the whole room, from the tray above to the coating underfoot.
+            Metallic and flake floors, poured with the same care that goes into a sculptured ceiling.
+            One crew handles the whole room, from the tray above to the coating underfoot.
           </p>
           <div className="mt-8">
             <FinishTabs value={finish} onChange={setFinish} panelId={PANEL_ID} />
@@ -199,28 +234,34 @@ export function EpoxyFloors() {
         </div>
       </div>
 
-      {/* Where it goes, the owner's photos, and the consultation */}
+      {/* Where it goes, colors, real work, and the consultation */}
       <div className="relative px-[var(--gutter)] pb-[clamp(96px,14vh,160px)] pt-[clamp(72px,12vh,140px)]">
         <div className="mx-auto grid max-w-[1600px] gap-12 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-6">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-              <h4 className="annot text-plaster/70">Where it goes</h4>
-              <Confirm note="Owner to confirm the spaces Ashton coats">{""}</Confirm>
-            </div>
+            <h3 className="annot text-plaster/70">Where it goes</h3>
             <ul className="mt-5 flex flex-wrap gap-2">
               {SPACES.map((sp) => (
-                <li
-                  key={sp}
-                  className="flex min-h-11 items-center border border-line-light-strong px-4 text-[15px] text-plaster/90"
-                >
+                <li key={sp} className={CHIP}>
                   {sp}
                 </li>
               ))}
             </ul>
+            <h3 className="annot mt-10 text-plaster/70">Colors</h3>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {COLORS.map((c) => (
+                <li key={c} className={CHIP}>
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-[46ch] text-[16px] leading-[1.6] text-plaster/75">
+              Metallic and flake are what we pour most. Pick a base color or ask for a custom one, and
+              epoxy can be poured to look like granite, quartz and other stone.
+            </p>
           </div>
           <div className="md:col-span-5 md:col-start-8">
             <p className="max-w-[40ch] text-[17px] leading-[1.6] text-plaster/80">
-              Garage, basement, shop or showroom: tell us about the floor and we’ll talk
+              Garage, basement, shop, showroom or countertop: tell us about the space and we’ll talk
               through the options with you.
             </p>
             <div className="mt-7">
@@ -231,24 +272,38 @@ export function EpoxyFloors() {
 
         <div className="mx-auto mt-[clamp(72px,10vh,120px)] max-w-[1600px]">
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line-light pt-6">
-            <h4 className="annot text-plaster/70">Ashton epoxy projects</h4>
-            <p className="annot text-plaster/60">Real floors from Ashton’s crew go here before launch</p>
+            <h3 className="annot text-plaster/70">Ashton epoxy projects</h3>
+            <Confirm note="Is this garage floor an Ashton job, and can we say where it is?">
+              <span className="annot text-plaster/60">Job name and location</span>
+            </Confirm>
           </div>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <li key={n}>
-                <figure className="print">
-                  <div className="epx-slot relative grid aspect-[4/5] place-items-center">
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-[10px] border border-dashed border-plaster/30"
-                    />
-                    <div className="relative px-6 text-center">
-                      <p className="annot text-plaster/80">Your epoxy project photo here</p>
-                      <p className="mt-3 text-[13px] text-plaster/65">Owner’s photo goes here</p>
-                    </div>
-                  </div>
-                </figure>
+            {PROJECTS.map((id) => (
+              <li key={id}>
+                <MediaPrint id={id} sizes="(min-width: 1700px) 520px, (min-width: 768px) 31vw, 92vw" />
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {VIDEO_ID && (
+          <div className="mx-auto mt-[clamp(72px,10vh,120px)] max-w-[1100px]">
+            <ProcessClip id={VIDEO_ID} />
+          </div>
+        )}
+
+        <div className="mx-auto mt-[clamp(72px,10vh,120px)] max-w-[1600px]">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line-light pt-6">
+            <h3 className="annot text-plaster/70">Sample boards</h3>
+            <p className="annot max-w-[52ch] text-plaster/60">
+              Metallic and stone-look pours on boards, not installed floors.{" "}
+              <Confirm note="Who poured these boards, and where?">Who and where</Confirm>
+            </p>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {SAMPLES.map((id) => (
+              <li key={id}>
+                <MediaPrint id={id} sizes="(min-width: 1700px) 380px, (min-width: 768px) 23vw, 45vw" />
               </li>
             ))}
           </ul>
