@@ -16,6 +16,9 @@ export type MediaId =
   | "epoxy-flake-garage-floor-utility-sink"
   | "epoxy-flake-floor-closeup"
   | "epoxy-flake-garage-floor-square"
+  | "epoxy-tan-flake-garage-floor"
+  | "epoxy-tan-flake-garage-floor-corner"
+  | "epoxy-tan-flake-floor-gloss"
   | "epoxy-sample-board-blue-gold-metallic"
   | "epoxy-sample-board-green-copper-metallic"
   | "epoxy-sample-board-white-marble"
@@ -51,6 +54,21 @@ const TEXT: Record<MediaId, { kind: MediaKind; caption: string; alt: string }> =
     kind: "project",
     caption: "Flake epoxy garage floor",
     alt: "Finished flake epoxy garage floor with a glossy reflection.",
+  },
+  "epoxy-tan-flake-garage-floor": {
+    kind: "project",
+    caption: "Tan flake epoxy garage floor",
+    alt: "Finished tan, brown and black flake epoxy floor in a white-walled garage, seen toward the closed garage door, with daylight reflected in its gloss.",
+  },
+  "epoxy-tan-flake-garage-floor-corner": {
+    kind: "project",
+    caption: "Flake carried up the curb",
+    alt: "Tan flake epoxy floor running to the corner of a garage, the same flake coating carried up the low curb along the wall.",
+  },
+  "epoxy-tan-flake-floor-gloss": {
+    kind: "project",
+    caption: "The gloss, in daylight",
+    alt: "Tan flake epoxy floor with window light reflected as a bright glossy patch on the clear topcoat.",
   },
   "epoxy-sample-board-blue-gold-metallic": {
     kind: "sample",

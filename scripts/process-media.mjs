@@ -41,6 +41,10 @@ const IMAGES = [
   { slug: "epoxy-flake-garage-floor-utility-sink", file: "IMG_7670.jpeg", aspect: [4, 5], crop: { x: 0.1, y: 0.0, w: 0.8, h: 1.0 } },
   { slug: "epoxy-flake-floor-closeup", file: "IMG_7676.jpeg", aspect: [4, 5], crop: { x: 0.24, y: 0.6, w: 0.32, h: 0.4 } },
   { slug: "epoxy-flake-garage-floor-square", file: "IMG_7674.jpeg", aspect: [1, 1], crop: { x: 0.04, y: 0.2, w: 0.76, h: 0.76 } },
+  // Second flake job, tan/brown chip (group H, sent as 2000px exports). Crops stop above the plastic sheet in the foreground.
+  { slug: "epoxy-tan-flake-garage-floor", file: "tan-flake-garage-1.jpg", aspect: [4, 5], crop: { x: 0.08, y: 0.0, w: 0.832, h: 0.78 } },
+  { slug: "epoxy-tan-flake-garage-floor-corner", file: "tan-flake-garage-3.jpg", aspect: [4, 5], crop: { x: 0.34, y: 0.0, w: 0.48, h: 0.8 } },
+  { slug: "epoxy-tan-flake-floor-gloss", file: "tan-flake-garage-2.jpg", aspect: [4, 5], crop: { x: 0.04, y: 0.22, w: 0.384, h: 0.64 } },
   // Sample boards (groups A, C, D, F)
   { slug: "epoxy-sample-board-blue-gold-metallic", file: "IMG_7392.jpeg", aspect: [1, 1], crop: { x: 0.15, y: 0.31, w: 0.6, h: 0.6 } },
   { slug: "epoxy-sample-board-green-copper-metallic", file: "IMG_7366.jpeg", aspect: [1, 1], crop: { x: 0.13, y: 0.2, w: 0.6, h: 0.6 } },
@@ -139,6 +143,8 @@ async function processImage(item) {
   const ladder = item.hero ? HERO_WIDTHS : WIDTHS;
   const widths = ladder.filter((w) => w <= box.width);
   if (widths.length === 0) widths.push(box.width);
+  // A crop that lands well between two ladder steps keeps its full width as the top size.
+  else if (widths.length < ladder.length && box.width >= widths.at(-1) * 1.25) widths.push(box.width);
   const sizes = [];
   let qa;
   let qw;

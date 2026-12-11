@@ -31,6 +31,9 @@ const PROJECTS: MediaId[] = [
   "epoxy-flake-garage-floor-gloss",
   "epoxy-flake-garage-floor-utility-sink",
   "epoxy-flake-floor-closeup",
+  "epoxy-tan-flake-garage-floor",
+  "epoxy-tan-flake-garage-floor-corner",
+  "epoxy-tan-flake-floor-gloss",
 ];
 const SAMPLES: MediaId[] = [
   "epoxy-sample-board-blue-gold-metallic",
