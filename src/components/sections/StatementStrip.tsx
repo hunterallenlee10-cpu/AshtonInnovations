@@ -73,20 +73,20 @@ export function StatementStrip() {
           </div>
           <div>
             <DimLine d={650} />
-            <dt className="sr-only">Signature ceiling designs</dt>
+            <dt className="sr-only">Sculptured drywall designs</dt>
             <dd className="draw-fade mt-6" style={{ ["--d" as string]: 1050 }}>
-              <span className="display block text-[clamp(3.6rem,6vw,5.6rem)] leading-none">6</span>
-              <span className="annot mt-4 block text-muted">Signature ceiling designs</span>
+              <span className="display block text-[clamp(3.6rem,6vw,5.6rem)] leading-none">Unlimited</span>
+              <span className="annot mt-4 block text-muted">Sculptured drywall designs</span>
             </dd>
           </div>
           <div>
             <DimLine d={800} />
-            <dt className="sr-only">Ceilings to floors</dt>
+            <dt className="sr-only">Floors, countertops and ceilings</dt>
             <dd className="draw-fade mt-6" style={{ ["--d" as string]: 1200 }}>
               <span className="display block text-[clamp(3.6rem,6vw,5.6rem)] leading-none">
                 <span className="text-red">+</span>&thinsp;Floors
               </span>
-              <span className="annot mt-4 block text-muted">Ceilings to floors, now with epoxy coatings</span>
+              <span className="annot mt-4 block text-muted">Floors, Countertops, and Ceilings</span>
             </dd>
           </div>
         </dl>

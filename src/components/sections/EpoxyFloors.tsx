@@ -10,7 +10,6 @@ import { EpoxyFallback } from "@/components/epoxy/EpoxyFallback";
 import { usePourMode } from "@/components/epoxy/capability";
 import { SPACES, type Finish } from "@/components/epoxy/finishes";
 import { CtaButton } from "@/components/consult/CtaButton";
-import { Confirm } from "@/components/ui/Confirm";
 import { captionLabel, ProjectCaption, RenderLabel } from "@/components/ui/Labels";
 import { MediaPicture } from "@/components/media/MediaPicture";
 import { ProcessClip } from "@/components/media/ProcessClip";
@@ -273,9 +272,7 @@ export function EpoxyFloors() {
         <div className="mx-auto mt-[clamp(72px,10vh,120px)] max-w-[1600px]">
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line-light pt-6">
             <h3 className="annot text-plaster/70">Ashton epoxy projects</h3>
-            <Confirm note="Is this garage floor an Ashton job, and can we say where it is?">
-              <span className="annot text-plaster/60">Job name and location</span>
-            </Confirm>
+            <p className="annot text-plaster/60">Fredericksburg, VA</p>
           </div>
           <ul className="mt-8 grid gap-6 md:grid-cols-3">
             {PROJECTS.map((id) => (
@@ -296,8 +293,8 @@ export function EpoxyFloors() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-line-light pt-6">
             <h3 className="annot text-plaster/70">Sample boards</h3>
             <p className="annot max-w-[52ch] text-plaster/60">
-              Metallic and stone-look pours on boards, not installed floors.{" "}
-              <Confirm note="Who poured these boards, and where?">Who and where</Confirm>
+              Metallic and stone-look pours on boards, not installed floors. Poured by Ashton in
+              Fredericksburg, VA.
             </p>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">

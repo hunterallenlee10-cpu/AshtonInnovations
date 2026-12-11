@@ -17,13 +17,13 @@ export const business = {
     line2: "Hartwood, VA 22471",
   },
   serviceArea: ["Fredericksburg", "Stafford", "Spotsylvania"],
-  // CJ: "we go all throughout Virginia, down to Kilmarnock, up to Alexandria".
+  // CJ: "All throughout Virginia". The Alexandria-to-Kilmarnock line was
+  // removed at CJ's request.
   serviceRegion: "Virginia",
-  serviceReach: { north: "Alexandria", south: "Kilmarnock" },
-  // Confirmed by CJ (Dec 2026 notes): 30+ years in drywall & painting.
+  // Confirmed by CJ (Dec 2026 notes): 35+ years in drywall & painting.
   // The old "15+ years in decorative drywall" line was removed at CJ's request.
   years: {
-    drywallPainting: "30+",
+    drywallPainting: "35+",
   },
   conceptCredit:
     "Illustrative renders are AI-generated.",

@@ -26,7 +26,7 @@ const sides: Side[] = [
       "A crew that shows up when the schedule says it will.",
       "Clean jobsites: fireplaces, tubs and windows are covered in plastic before work starts.",
       "Design upgrades that help your homes sell.",
-      "Every crew member wears a hard hat on entering a home. OSHA compliant.",
+      "OSHA compliant on every job.",
     ],
     main: "drywall3",
     inset: "truck",

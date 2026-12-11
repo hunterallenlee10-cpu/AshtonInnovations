@@ -5,7 +5,7 @@ import { Footer } from "@/components/sections/Footer";
 
 const title = "Request a Design Consultation | Ashton Innovations";
 const description =
-  "Request a design consultation with Ashton Innovations: decorative drywall, painting and epoxy floors from Fredericksburg across Virginia, Alexandria to Kilmarnock.";
+  "Request a design consultation with Ashton Innovations: decorative drywall, painting and epoxy floors from Fredericksburg, all throughout Virginia.";
 
 // Metadata merges shallowly, so restate the share image here.
 export const metadata: Metadata = {
@@ -83,8 +83,7 @@ export default function ContactPage() {
                         ))}
                       </ul>
                       <p className="mt-1 text-[15px] text-muted">
-                        All throughout {business.serviceRegion}, {business.serviceReach.north} to{" "}
-                        {business.serviceReach.south}
+                        All throughout {business.serviceRegion}
                       </p>
                     </dd>
                   </div>
