@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check, FileText, UploadSimple, X } from "@phosphor-icons/react/dist/ssr";
 import { business, CTA_LABEL, projectTypes, type ProjectType } from "@/data/business";
 import { Confirm } from "@/components/ui/Confirm";
 
@@ -28,6 +28,12 @@ type Values = {
 };
 
 type Errors = Partial<Record<keyof Values, string>>;
+
+// Photos or ideas a client wants to show us (CJ, Dec 2026).
+const MAX_FILES = 6;
+const MAX_FILE_MB = 10;
+type Upload = { key: string; file: File; preview: string | null };
+const fileSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
 
 // Builders and businesses are asked for the company name (CJ, Dec 2026).
 const needsCompany = (r: Values["role"]) => r === "Builder" || r === "Business";
@@ -75,6 +81,43 @@ export function ConsultForm({
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState(false);
   const [sent, setSent] = useState(false);
+  const [uploads, setUploads] = useState<Upload[]>([]);
+  const [uploadNote, setUploadNote] = useState("");
+  const uploadsRef = useRef<Upload[]>([]);
+
+  useEffect(() => {
+    uploadsRef.current = uploads;
+  }, [uploads]);
+  // release the preview URLs when the form goes away
+  useEffect(() => () => uploadsRef.current.forEach((u) => u.preview && URL.revokeObjectURL(u.preview)), []);
+
+  const addFiles = (e: ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(e.target.files ?? []);
+    e.target.value = ""; // so the same file can be picked again after removing it
+    const notes: string[] = [];
+    const ok = picked.filter((f) => {
+      const allowed = f.type.startsWith("image/") || f.type === "application/pdf";
+      if (!allowed) notes.push(`${f.name} isn’t a photo or PDF.`);
+      else if (f.size > MAX_FILE_MB * 1024 * 1024) notes.push(`${f.name} is over ${MAX_FILE_MB} MB.`);
+      return allowed && f.size <= MAX_FILE_MB * 1024 * 1024;
+    });
+    const room = MAX_FILES - uploads.length;
+    if (ok.length > room) notes.push(`You can attach up to ${MAX_FILES} files.`);
+    const added = ok.slice(0, Math.max(0, room)).map((file) => ({
+      key: `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 7)}`,
+      file,
+      preview: file.type.startsWith("image/") ? URL.createObjectURL(file) : null,
+    }));
+    setUploads([...uploads, ...added]);
+    setUploadNote(notes.join(" "));
+  };
+
+  const removeUpload = (key: string) => {
+    const gone = uploads.find((u) => u.key === key);
+    if (gone?.preview) URL.revokeObjectURL(gone.preview);
+    setUploads(uploads.filter((u) => u.key !== key));
+    setUploadNote("");
+  };
 
   const set = <K extends keyof Values>(k: K, v: Values[K]) => {
     const next = { ...values, [k]: v };
@@ -295,6 +338,69 @@ export function ConsultForm({
           placeholder="The room, the style of home, anything you’ve seen and liked."
           className={`${fieldBase} resize-y`}
         />
+      </div>
+
+      <div>
+        <p id={id("uploads-label")} className="annot text-muted">
+          Photos or ideas (optional)
+        </p>
+        <label
+          className={`relative mt-3 flex min-h-[88px] items-center gap-4 border border-dashed border-line-strong px-5 py-4 transition-colors focus-within:border-ink ${
+            uploads.length >= MAX_FILES ? "opacity-50" : "cursor-pointer hover:border-ink hover:bg-plaster-2"
+          }`}
+        >
+          <input
+            id={id("uploads")}
+            type="file"
+            accept="image/*,application/pdf"
+            multiple
+            disabled={uploads.length >= MAX_FILES}
+            onChange={addFiles}
+            aria-labelledby={id("uploads-label")}
+            aria-describedby={id("uploads-hint")}
+            className="peer sr-only"
+          />
+          <UploadSimple size={24} weight="light" className="shrink-0" aria-hidden="true" />
+          <span>
+            <span className="block text-[17px] peer-focus-visible:underline">
+              Upload a photo, a sketch or something you’ve seen and liked
+            </span>
+            <span id={id("uploads-hint")} className="mt-1 block text-[14px] text-muted">
+              Photos or PDFs, up to {MAX_FILES} files, {MAX_FILE_MB} MB each.
+            </span>
+          </span>
+        </label>
+        <p className="mt-2 text-[14px] text-red empty:hidden" role="status" aria-live="polite">
+          {uploadNote}
+        </p>
+        {uploads.length > 0 && (
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {uploads.map((u) => (
+              <li key={u.key} className="flex items-center gap-3 border border-line p-2">
+                {u.preview ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- local blob preview
+                  <img src={u.preview} alt="" className="size-14 shrink-0 object-cover" />
+                ) : (
+                  <span className="grid size-14 shrink-0 place-items-center bg-plaster-2">
+                    <FileText size={22} weight="light" aria-hidden="true" />
+                  </span>
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px]">{u.file.name}</span>
+                  <span className="block text-[13px] text-muted">{fileSize(u.file.size)}</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeUpload(u.key)}
+                  className="grid size-11 shrink-0 place-items-center text-muted hover:text-red"
+                  aria-label={`Remove ${u.file.name}`}
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-x-8 gap-y-4">

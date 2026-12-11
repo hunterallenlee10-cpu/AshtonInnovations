@@ -13,11 +13,11 @@ gsap.registerPlugin(ScrollTrigger);
 const STEPS = [
   { key: "board", name: "Hang", text: "Gypsum board hung on the framing and cut tight around every opening and box. We hang; the framing is done by others." },
   { key: "mud", name: "Tape & mud", text: "Joints taped and coated in thin passes, feathered wide so seams disappear." },
-  { key: "texture", name: "Texture / Sand", text: "Knock-down texture where it’s specified, or sanded smooth and checked under a light." },
+  { key: "texture", name: "Texture / Sand", text: "Stipple, popcorn, knockdown, orange peel and more where specified, or sanded smooth under a light." },
   { key: "prime", name: "Prime", text: "A primer coat that seals the board and the compound so the finish reads as one surface." },
-  { key: "pointup", name: "Point-up", text: "After prime we go back in and point up the drywall, filling and smoothing every spot the primer shows." },
+  { key: "pointup", name: "Point-up", text: "After prime we point up the drywall under lights, filling and smoothing every spot the primer shows." },
   { key: "paint", name: "Paint", text: "The finish coat. The only layer anyone sees, and the reason for all the others." },
-  { key: "final", name: "Final point-up", text: "Once toilets, cabinets, showers, light fixtures and flooring are installed, we come back for a final point-up." },
+  { key: "final", name: "Final point-up", text: "Once toilets, cabinets, showers, light fixtures and flooring are in, we come back with headlamps for a final point-up, to ensure the best work is done." },
 ];
 
 // Wall section drawing. viewBox 600 x 1180: ceiling at the top, floor at ~1040.
@@ -210,11 +210,11 @@ export function Process() {
               </li>
             ))}
           </ol>
-          <div className="mt-[clamp(16px,3.7dvh,40px)] grid max-w-[30rem] grid-cols-[clamp(64px,8.9dvh,96px)_1fr] items-start gap-5 max-lg:hidden">
+          <div className="mt-[clamp(16px,3.7dvh,40px)] grid max-w-[30rem] grid-cols-[clamp(64px,8.9dvh,96px)_1fr] items-start gap-5 max-lg:hidden [@media(max-height:760px)]:hidden">
             <FramedPrint photo={crew} sizes="96px" caption={false} />
             <p className="text-[15px] leading-relaxed text-muted">
-              <span className="text-ink">Every crew member wears a hard hat on entering a home.</span>{" "}
-              Ashton is OSHA compliant, because a careful finish starts with a careful crew.
+              <span className="text-ink">Ashton is OSHA compliant,</span> because a careful finish starts
+              with a careful crew.
             </p>
           </div>
         </div>
@@ -239,8 +239,8 @@ export function Process() {
           <div className="mt-10 grid grid-cols-[88px_1fr] items-start gap-4">
             <FramedPrint photo={crew} sizes="88px" caption={false} />
             <p className="text-[15px] leading-relaxed text-muted">
-              <span className="text-ink">Every crew member wears a hard hat on entering a home.</span>{" "}
-              Ashton is OSHA compliant, because a careful finish starts with a careful crew.
+              <span className="text-ink">Ashton is OSHA compliant,</span> because a careful finish starts
+              with a careful crew.
             </p>
           </div>
         </div>

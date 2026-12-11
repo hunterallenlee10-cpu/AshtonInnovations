@@ -70,7 +70,7 @@ export function Footer() {
                 </li>
               ))}
               <li className="flex min-h-11 items-center text-plaster/60">
-                All of {business.serviceRegion}, {business.serviceReach.north} to {business.serviceReach.south}
+                All throughout {business.serviceRegion}
               </li>
             </ul>
           </div>

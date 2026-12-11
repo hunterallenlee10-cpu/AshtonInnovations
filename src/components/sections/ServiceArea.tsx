@@ -105,8 +105,7 @@ export function ServiceArea() {
             Where we work
           </h2>
           <p className="mt-8 max-w-[34ch] text-[clamp(19px,1.6vw,22px)] leading-snug">
-            All throughout {business.serviceRegion}: up to {business.serviceReach.north}, down to{" "}
-            {business.serviceReach.south}.
+            All throughout {business.serviceRegion}.
           </p>
           <p className="annot mt-10 text-muted">Home base</p>
           <ul className="mt-4 border-b border-line-strong">

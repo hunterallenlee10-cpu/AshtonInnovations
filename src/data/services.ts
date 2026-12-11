@@ -43,12 +43,11 @@ export const services: Service[] = [
   {
     id: "texture",
     name: "Textured Finishes",
-    description: "Knock-down and the other textured finishes we offer for walls and ceilings.",
-    confirm: "The full list of textured finishes Ashton offers",
+    description: "Stipple, popcorn, knockdown, orange peel and more, for walls and ceilings.",
     visual: {
       kind: "swatch",
       src: "/textures/e5-knockdown.webp",
-      alt: "Illustrative render of a white knock-down drywall texture.",
+      alt: "Illustrative render of a white knockdown drywall texture.",
     },
   },
   {

@@ -36,7 +36,7 @@ const siteUrl =
 const title =
   "Ashton Innovations | Decorative Drywall, Painting & Epoxy Floors | Fredericksburg, VA";
 const description =
-  "Decorative ceilings, flawless walls and now epoxy floors for higher-end homes across Virginia, from Fredericksburg up to Alexandria and down to Kilmarnock. Drywall by design.";
+  "Decorative ceilings, flawless walls and now epoxy floors for higher-end homes all throughout Virginia, based in Fredericksburg. Drywall by design.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
