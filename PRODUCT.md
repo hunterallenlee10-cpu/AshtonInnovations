@@ -66,4 +66,5 @@ WCAG AA contrast (red on plaster 5.2:1; red on ink only for large text and UI sh
 - The design gallery is titled "Unlimited Sculptured Drywall Designs" and shows the designs themselves, not a list of design types.
 - Point-up is done under lights; the final point-up with headlamps.
 - The consultation form accepts photos or ideas (images and PDFs). It still sends nothing until a backend is wired.
-- Still needed from CJ: the logo file, for the top left of the nav.
+- The nav and footer show the logo CJ supplied (`public/logo.webp`, 540x169; a larger or vector file would be sharper).
+- Confirmed: the office calls back within one business day.

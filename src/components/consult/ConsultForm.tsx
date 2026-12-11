@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } 
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, FileText, UploadSimple, X } from "@phosphor-icons/react/dist/ssr";
 import { business, CTA_LABEL, projectTypes, type ProjectType } from "@/data/business";
-import { Confirm } from "@/components/ui/Confirm";
 
 const roles = ["Homeowner", "Builder", "Business"] as const;
 const timelines = [
@@ -170,7 +169,7 @@ export function ConsultForm({
         </svg>
         <h3 className="display mt-8 text-[clamp(2.4rem,5vw,3.6rem)]">Thank you, {first}.</h3>
         <p className="mt-5 max-w-[42ch] text-[18px] leading-relaxed">
-          <Confirm>We’ll call you within one business day</Confirm> to talk through your
+          We’ll call you within one business day to talk through your
           project. If it can’t wait, call the office at{" "}
           <a href={business.phone.href} className="underline decoration-red underline-offset-4">
             {business.phone.display}
