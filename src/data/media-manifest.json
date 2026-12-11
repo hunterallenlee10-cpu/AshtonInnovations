@@ -78,6 +78,34 @@
         960,
         1600
       ]
+    },
+    "epoxy-tan-flake-garage-floor": {
+      "source": "tan-flake-garage-1.jpg",
+      "width": 1248,
+      "height": 1560,
+      "widths": [
+        480,
+        960,
+        1248
+      ]
+    },
+    "epoxy-tan-flake-garage-floor-corner": {
+      "source": "tan-flake-garage-3.jpg",
+      "width": 960,
+      "height": 1200,
+      "widths": [
+        480,
+        960
+      ]
+    },
+    "epoxy-tan-flake-floor-gloss": {
+      "source": "tan-flake-garage-2.jpg",
+      "width": 768,
+      "height": 960,
+      "widths": [
+        480,
+        768
+      ]
     }
   },
   "videos": {}

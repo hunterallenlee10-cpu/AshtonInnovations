@@ -71,6 +71,15 @@ Quality scale: **A** means sharp, clean and usable large. **B** means usable onc
 | IMG_7675 | Closed door, flake texture prominent | A | skip (near-dupe of 7676) |
 | **IMG_7676** | Same, the sharpest flake | A | **Pick:** project grid flake close-up crop |
 
+### Group H: second finished flake garage floor (tan, brown and black chip). Sent by the owner as 2000px exports, after the first batch.
+| File | What it shows | Quality | Best use |
+|---|---|---|---|
+| **tan-flake-garage-1** | Portrait, whole floor toward the closed garage door, gloss patch at left. Plastic sheet in the foreground | A | **Pick:** project grid, wide view. Crop stops above the plastic |
+| **tan-flake-garage-2** | Landscape, same view, window at left edge | A | **Pick:** project grid, crop of the gloss reflection only (768px wide, so it is the softest of the three) |
+| **tan-flake-garage-3** | Landscape, same view, most level | A | **Pick:** project grid, crop of the right corner where the flake runs up the curb |
+
+The three are near-duplicates of one view, so each is cropped to a different part of the floor. Sharper originals would let the gloss crop go larger.
+
 ### Videos
 | File | What it shows | Length / audio | Best use |
 |---|---|---|---|
